@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente Cívico - Predicción IA</title>
+    
+    <!-- Librería de Plotly.js para gráficos interactivos -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script> 
+
+    <style>
+        /* CSS BÁSICO PARA LA INTERFAZ */
+        body { 
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: flex-start; 
+            min-height: 100vh; 
+            background-color: #f0f2f5; 
+            padding-top: 50px;
+        }
+        .chat-container { 
+            width: 100%; 
+            max-width: 800px; /* Aumentado el ancho para el gráfico */
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15); 
+            padding: 30px; 
+        }
+        h1 { color: #007bff; text-align: center; margin-bottom: 25px; border-bottom: 2px solid #007bff33; padding-bottom: 10px;}
+        p { color: #555; line-height: 1.5; }
+        textarea { 
+            width: 100%; 
+            padding: 15px; 
+            border: 2px solid #ccc; 
+            border-radius: 8px; 
+            resize: vertical; 
+            margin-bottom: 15px; 
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        button { 
+            width: 100%;
+            padding: 14px 20px; 
+            background-color: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+        }
+        button:hover { background-color: #0056b3; transform: translateY(-1px); }
+        button:active { transform: translateY(0); }
+        
+        /* Estilos de la Respuesta y Predicciones */
+        .bot-response { 
+            background-color: #e9ecef; 
+            padding: 25px; 
+            border-radius: 10px; 
+            margin-top: 30px; 
+        }
+        .prediction-item {
+            display: flex;
+            margin-bottom: 12px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #ced4da;
+            align-items: center;
+        }
+        .prediction-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .prediction-item strong {
+            width: 180px; /* Ancho fijo para las etiquetas */
+            color: #343a40;
+            font-weight: 600;
+        }
+
+        /* Folio ID Destacado */
+        #folioIdDisplay {
+            font-size: 1.3em;
+            color: #dc3545;
+            font-weight: 900;
+            background-color: #f8d7da;
+            padding: 5px 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+
+        /* Clases de Urgencia */
+        .urgency-inmediato { color: #dc3545; font-weight: bold; background-color: #f8d7da; padding: 3px 6px; border-radius: 4px;} 
+        .urgency-mediato { color: #ffc107; font-weight: bold; background-color: #fff3cd; padding: 3px 6px; border-radius: 4px;} 
+        .urgency-corto-plazo { color: #28a745; font-weight: bold; background-color: #d4edda; padding: 3px 6px; border-radius: 4px;} 
+        .urgency-largo-plazo { color: #6c757d; font-weight: bold; background-color: #e2e6ea; padding: 3px 6px; border-radius: 4px;} 
+
+        #plotlyChartContainer {
+            margin-top: 30px;
+            border-top: 1px solid #ced4da;
+            padding-top: 20px;
+        }
+        #loading {
+            text-align: center;
+            font-size: 1.2em;
+            color: #007bff;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <h1>Asistente Cívico Inteligente 🤖</h1>
+    <p>Ingresa el reporte de un ciudadano. El sistema predecirá la urgencia y la categoría, registrará un tiquete (Folio ID) y generará la recomendación.</p>
+
+    <!-- Área para el Comentario del Usuario -->
+    <textarea id="userInput" rows="5" placeholder="Ej: Hubo un accidente grave en la vía principal y la ambulancia no llega."></textarea>
+    <button onclick="sendComment()">Analizar y Registrar Reporte</button>
+    <p id="loading" style="display: none;">Analizando con IA y registrando tiquete...</p>
+
+    <!-- Área para la Respuesta del Bot (Predicciones) -->
+    <div id="responseArea" class="bot-response" style="display: none;">
+        <h2>Análisis de la IA y Registro</h2>
+        <p>Reporte Registrado con **Folio ID:** <span id="folioIdDisplay"></span></p>
+        
+        <div class="prediction-item">
+            <strong>Categoría del Problema:</strong> <span id="categoriaPredicha"></span>
+        </div>
+        <div class="prediction-item">
+            <strong>Nivel de Urgencia:</strong> <span id="urgenciaPredicha" class=""></span>
+        </div>
+        <div class="prediction-item">
+            <strong>Tiempo de Acción:</strong> <span id="tiempoAccion"></span>
+        </div>
+        <div class="prediction-item">
+            <strong>Recomendación:</strong> <span id="recomendacionPredicha"></span>
+        </div>
+        
+        <!-- Contenedor del Gráfico de Plotly -->
+        <div id="plotlyChartContainer">
+            <!-- Gráfico interactivo de distribución histórica -->
+        </div>
+    </div>
+
+    <div id="errorArea" style="color: red; display: none; margin-top: 15px; text-align: center; font-weight: bold;"></div>
+</div>
+
+<script>
+    function getUrgencyClass(urgencia) {
+        if (urgencia.includes('inmediato') || urgencia.includes('muy urgente')) {
+            return 'urgency-inmediato';
+        } else if (urgencia.includes('mediato') || urgencia.includes('urgente')) {
+            return 'urgency-mediato';
+        } else if (urgencia.includes('corto plazo') || urgencia.includes('no tan urgente')) {
+            return 'urgency-corto-plazo';
+        } else {
+            return 'urgency-largo-plazo';
+        }
+    }
+
+    async function sendComment() {
+        const userInput = document.getElementById('userInput').value;
+        const responseArea = document.getElementById('responseArea');
+        const loading = document.getElementById('loading');
+        const errorArea = document.getElementById('errorArea');
+
+        // Limpiar y ocultar áreas
+        responseArea.style.display = 'none';
+        errorArea.style.display = 'none';
+        errorArea.innerHTML = '';
+        loading.style.display = 'block'; 
+
+        if (userInput.trim() === "") {
+            loading.style.display = 'none';
+            errorArea.innerHTML = "Por favor, ingresa un comentario válido.";
+            errorArea.style.display = 'block';
+            return;
+        }
+
+        try {
+            // Petición POST a tu endpoint de Flask /api/predict
+            const response = await fetch('/api/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ comentario: userInput })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                // Muestra un error más útil si Flask falla
+                throw new Error(data.error || data.details || `Error HTTP: ${response.status}`);
+            }
+
+            // 1. Mostrar el Folio ID al usuario
+            document.getElementById('folioIdDisplay').textContent = data.folio_id;
+
+            // 2. Visualizar las predicciones
+            const results = data.predicciones;
+            const urgenciaClass = getUrgencyClass(results.nivel_urgencia);
+            
+            // Asignar los valores predichos
+            document.getElementById('categoriaPredicha').textContent = results.categoria_problema.toUpperCase();
+            
+            const urgenciaSpan = document.getElementById('urgenciaPredicha');
+            urgenciaSpan.textContent = results.nivel_urgencia.toUpperCase();
+            urgenciaSpan.className = urgenciaClass; // Aplica el estilo de color
+            
+            document.getElementById('tiempoAccion').textContent = results.tiempo_accion.toUpperCase();
+            document.getElementById('recomendacionPredicha').textContent = results.recomendacion;
+
+            // 3. VISUALIZAR EL GRÁFICO DE PLOTLY
+            const chartContainer = document.getElementById('plotlyChartContainer');
+            // Injecta el código HTML (div y script) generado por Plotly en el backend
+            chartContainer.innerHTML = data.plotly_graph_div; 
+
+            responseArea.style.display = 'block'; // Mostrar la respuesta
+            
+        } catch (error) {
+            console.error('Error al enviar el reporte:', error);
+            errorArea.innerHTML = `Ocurrió un error en el servidor o al cargar los modelos: ${error.message}.`;
+            errorArea.style.display = 'block';
+        } finally {
+            loading.style.display = 'none'; // Ocultar cargando
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+id,ciudad,comentario,categoria_del_problema,nivel_de_urgencia,fecha_del_reporte,acceso_a_internet,atencion_previa_del_gobierno,zona_rural,recomendacion,tiempo_de_accion
+0,manizales,las calles estan muy oscuras y peligrosas.,seguridad,urgente,2023-08-11 00:00:00,0,1,0,Instalar iluminación y cámaras de seguridad.,mediato
+1,santa marta,no tenemos centros culturales ni bibliotecas.,educacion,no urgente,2023-04-12 00:00:00,1,1,1,Evaluar y planificar una acción correctiva según la prioridad del caso.,largo plazo
+2,medellin,las basuras no se recogen a tiempo.,medio ambiente,no urgente,2023-06-09 00:00:00,1,1,0,Coordinar recolección de basura y control de plagas.,largo plazo
+3,bogota,la contaminacion del rio esta aumentando.,medio ambiente,no urgente,2023-06-04 00:00:00,0,1,1,Coordinar recolección de basura y control de plagas.,largo plazo
+4,manizales,no hay suficientes escuelas publicas.,educacion,urgente,2024-07-10 00:00:00,1,0,1,Evaluar y planificar una acción correctiva según la prioridad del caso.,mediato
+5,cartagena,hay problemas con la recoleccion de basura.,medio ambiente,no urgente,2023-09-18 00:00:00,0,1,0,Coordinar recolección de basura y control de plagas.,largo plazo
+6,medellin,necesitamos mas acceso a internet en la zona.,educacion,no urgente,2023-09-01 00:00:00,1,1,1,Evaluar y planificar una acción correctiva según la prioridad del caso.,largo plazo
+7,cali,faltan medicos en el centro de salud.,salud,no urgente,2024-09-21 00:00:00,0,1,1,Revisar disponibilidad de personal médico y suministros.,largo plazo
+8,bogota,falta agua potable en varias casas.,salud,urgente,2024-04-02 00:00:00,0,1,0,Revisar disponibilidad de personal médico y suministros.,mediato
+9,medellin,queremos mas presencia policial.,seguridad,urgente,2024-06-18 00:00:00,0,0,1,Instalar iluminación y cámaras de seguridad.,mediato
+10,pereira,el hospital necesita mas limpieza y mantenimiento.,salud,no tan urgente,2024-04-11,1,0,0,programar mantenimiento y limpieza hospitalaria.,corto plazo
+11,cali,seria bueno sembrar mas arboles en el parque.,medio ambiente,no urgente,2025-10-06,1,1,1,promover campanas de educacion ambiental.,largo plazo
+12,bucaramanga,faltan contenedores de reciclaje en la zona.,medio ambiente,no tan urgente,2023-07-24,1,0,0,organizar jornada de reciclaje y limpieza.,corto plazo
+13,medellin,el colegio tiene filtraciones y los ninos estudian con goteras.,educacion,muy urgente,2025-11-24,1,1,0,enviar equipo tecnico para reparar infraestructura.,inmediato
+14,manizales,la ambulancia nunca llega cuando se llama por emergencias.,salud,muy urgente,2025-12-08,1,0,0,enviar brigada medica y reabastecer medicamentos de inmediato.,inmediato
+15,santa marta,"la zona esta muy peligrosa, hay asaltos diarios.",seguridad,muy urgente,2025-04-24,1,0,0,coordinar patrullajes y atencion policial urgente.,inmediato
+16,medellin,los ladrones roban motos y bicicletas constantemente.,seguridad,urgente,2025-11-22,1,0,0,instalar camaras y alumbrado publico.,mediato
+17,pereira,no hay patrullaje policial en la noche.,seguridad,muy urgente,2025-05-14,1,0,0,coordinar patrullajes y atencion policial urgente.,inmediato
+18,pereira,el parque necesita limpieza frecuente.,medio ambiente,no tan urgente,2023-08-09,1,1,0,organizar jornada de reciclaje y limpieza.,corto plazo
+19,cucuta,el techo del aula se cayo y no lo han reparado.,educacion,muy urgente,2025-03-13,1,0,0,enviar equipo tecnico para reparar infraestructura.,inmediato
+20,santa marta,los patrullajes son muy pocos durante la semana.,seguridad,no tan urgente,2023-09-20,0,1,0,reforzar presencia policial en zonas criticas.,corto plazo
+21,cartagena,los banos estan deteriorados y huelen mal.,educacion,no tan urgente,2025-03-22,0,0,0,programar mejoras en mantenimiento escolar.,corto plazo
+22,cartagena,los ninos no tienen acceso a libros actualizados.,educacion,urgente,2025-02-24,0,0,1,dotar de material educativo y personal docente.,mediato
+23,medellin,hay demoras en la entrega de medicamentos.,salud,no tan urgente,2025-07-17,1,0,0,programar mantenimiento y limpieza hospitalaria.,corto plazo
+24,manizales,seria bueno ampliar el horario del centro medico.,salud,no urgente,2023-08-28,1,0,1,evaluar mejoras generales en la atencion medica.,largo plazo
+25,cartagena,los vecinos queman basura todos los dias.,medio ambiente,urgente,2025-07-23,0,1,0,planificar recoleccion de residuos y fumigacion.,mediato
+26,medellin,el parque infantil del colegio necesita mantenimiento.,educacion,no urgente,2025-10-14,1,0,1,revisar espacios recreativos y mobiliario.,largo plazo
+27,barranquilla,la basura no se recoge hace semanas.,medio ambiente,urgente,2024-07-24,1,0,0,planificar recoleccion de residuos y fumigacion.,mediato
+28,pereira,hay un incendio forestal cerca del barrio.,medio ambiente,muy urgente,2025-12-27,1,1,0,iniciar limpieza y control ambiental inmediato.,inmediato
+29,cali,los desechos toxicos estan afectando la salud del vecindario.,medio ambiente,muy urgente,2023-05-01,0,0,0,iniciar limpieza y control ambiental inmediato.,inmediato
+30,santa marta,faltan camaras de seguridad en las calles.,seguridad,urgente,2023-05-11,1,0,1,instalar camaras y alumbrado publico.,mediato
+31,pereira,seria bueno modernizar el mobiliario escolar.,educacion,no urgente,2025-08-07,0,1,0,revisar espacios recreativos y mobiliario.,largo plazo
+32,pereira,faltan enfermeros en el centro de salud.,salud,urgente,2024-08-25,1,1,0,revisar personal medico y equipamiento del centro de salud.,mediato
+33,bucaramanga,los turnos para citas medicas son muy demorados.,salud,urgente,2023-02-05,1,1,0,revisar personal medico y equipamiento del centro de salud.,mediato
+34,santa marta,falta concienciacion ambiental en el barrio.,medio ambiente,no urgente,2024-09-18,1,0,0,promover campanas de educacion ambiental.,largo plazo
+35,medellin,no hay alumbrado publico en sectores inseguros.,seguridad,urgente,2024-09-04,1,1,1,instalar camaras y alumbrado publico.,mediato
+36,cucuta,faltan campanas de prevencion del delito.,seguridad,no urgente,2024-01-30,1,0,0,fomentar actividades comunitarias de prevencion.,largo plazo
+37,bogota,la clinica lleva dias sin agua ni atencion medica adecuada.,salud,muy urgente,2023-09-18,1,1,0,enviar brigada medica y reabastecer medicamentos de inmediato.,inmediato
+38,cartagena,los vecinos estan amenazados por pandillas.,seguridad,muy urgente,2023-08-18,1,0,0,coordinar patrullajes y atencion policial urgente.,inmediato
+39,pereira,el rio esta completamente contaminado por desechos.,medio ambiente,muy urgente,2024-09-21,1,0,1,iniciar limpieza y control ambiental inmediato.,inmediato
+40,bucaramanga,faltan materiales para las clases de arte.,educacion,no tan urgente,2023-01-21,1,1,0,programar mejoras en mantenimiento escolar.,corto plazo
+41,bucaramanga,se necesita mas vigilancia en las esquinas.,seguridad,no tan urgente,2023-03-21,1,1,0,reforzar presencia policial en zonas criticas.,corto plazo
+42,bogota,no hay atencion medica en las noches.,salud,urgente,2024-05-06,1,1,1,revisar personal medico y equipamiento del centro de salud.,mediato
+43,bucaramanga,se acumulan hojas secas sin recoger.,medio ambiente,no tan urgente,2023-12-26,1,0,1,organizar jornada de reciclaje y limpieza.,corto plazo
+44,cartagena,hay un brote de dengue y no vienen a fumigar.,salud,muy urgente,2024-02-07,1,0,0,enviar brigada medica y reabastecer medicamentos de inmediato.,inmediato
+45,cucuta,el barrio se siente inseguro a veces.,seguridad,no urgente,2023-12-26,1,0,0,fomentar actividades comunitarias de prevencion.,largo plazo
+46,bogota,no hay transporte escolar en zonas rurales.,educacion,urgente,2023-08-17,1,0,0,dotar de material educativo y personal docente.,mediato
+47,pereira,falta senalizacion en el area de urgencias.,salud,no urgente,2024-03-09,1,0,0,evaluar mejoras generales en la atencion medica.,largo plazo
+48,bucaramanga,faltan computadores en la sala de tecnologia.,educacion,urgente,2024-06-15,1,0,0,dotar de material educativo y personal docente.,mediato
+49,cali,las aulas estan en mal estado y pueden colapsar.,educacion,muy urgente,2023-06-25,1,1,0,enviar equipo tecnico para reparar infraestructura.,inmediato
+50,cucuta,seria util tener un cai mas cercano.,seguridad,no tan urgente,2024-01-27,1,0,0,reforzar presencia policial en zonas criticas.,corto plazo
+51,bogota,el centro medico tiene poca ventilacion.,salud,no tan urgente,2023-12-25,1,0,0,programar mantenimiento y limpieza hospitalaria.,corto plazo
+52,cucuta,se estan talando arboles sin permiso en la zona.,medio ambiente,muy urgente,2025-02-07,0,1,0,iniciar limpieza y control ambiental inmediato.,inmediato
+53,bogota,no hay docentes suficientes para todas las materias.,educacion,muy urgente,2025-05-26,1,0,1,enviar equipo tecnico para reparar infraestructura.,inmediato
+54,cali,los banos del hospital necesitan reparacion.,salud,no urgente,2023-07-14,1,0,1,evaluar mejoras generales en la atencion medica.,largo plazo
+55,santa marta,hubo un robo anoche y no llego la policia.,seguridad,muy urgente,2024-09-02,1,0,1,coordinar patrullajes y atencion policial urgente.,inmediato
+56,pereira,los consultorios estan deteriorados.,salud,no tan urgente,2025-11-14,0,0,1,programar mantenimiento y limpieza hospitalaria.,corto plazo
+57,cucuta,el colegio necesita pintar las paredes.,educacion,no tan urgente,2024-01-31,0,1,1,programar mejoras en mantenimiento escolar.,corto plazo
+58,cali,en el hospital no hay medicamentos ni medicos disponibles.,salud,muy urgente,2025-04-14,0,0,1,enviar brigada medica y reabastecer medicamentos de inmediato.,inmediato
+59,cali,el puesto de salud tiene equipos danados.,salud,urgente,2025-01-04,1,1,0,revisar personal medico y equipamiento del centro de salud.,mediato
+60,cartagena,hay una plaga de mosquitos por charcos estancados.,medio ambiente,urgente,2023-12-27,1,0,0,planificar recoleccion de residuos y fumigacion.,mediato
+61,bogota,los canales de agua estan tapados y huelen mal.,medio ambiente,urgente,2024-08-03,0,0,0,planificar recoleccion de residuos y fumigacion.,mediato
